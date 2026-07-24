@@ -1,19 +1,16 @@
 import streamlit as st
-from transformers import pipeline
-generator = pipeline(
-    "text-generation",
-    model="gpt2"
-)
-st.title("AI Quote Generator")
+import requests
 
-topic = st.text_input(
-    "Topic"
-)
-if st.button("Generate"):
-    result = generator(
-        f"Quote about {topic}",
-        max_new_tokens=40
+st.title("Weather Dashboard")
+if st.button("Get Weather"):
+    url = (
+        "https://api.open-meteo.com/v1/forecast"
+        "?latitude=31.95"
+        "&longitude=35.91"
+        "&current=temperature_2m"
     )
+    data = requests.get(url).json()
+    temp = data["current"]["temperature_2m"]
     st.write(
-        result[0]["generated_text"]
+        f"Temperature: {temp}°C"
     )
